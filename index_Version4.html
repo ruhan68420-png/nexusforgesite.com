@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>NexusForge - Global Web Solutions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NexusForge builds world-class websites for businesses worldwide.">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1a5aff;
+      --accent: #2de2e6;
+      --background: #f5f6fa;
+      --dark: #232946;
+      --highlight: #ffd803;
+      --white: #fff;
+      --hero-gradient: linear-gradient(115deg, #1a5aff 50%, #2de2e6 100%);
+      --shadow: 0 8px 32px rgba(26,90,255,0.12);
+    }
+    body {
+      font-family: 'Open Sans', Arial, sans-serif;
+      background: var(--background);
+      margin: 0;
+      color: var(--dark);
+    }
+    a { color: var(--primary); text-decoration: none; }
+    .logo-container {
+      position: absolute;
+      top: 32px; left: 32px;
+      z-index: 10;
+      background: rgba(255,255,255,0.92);
+      border-radius: 50%;
+      padding: 10px;
+      box-shadow: 0 2px 16px #1a5aff22;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 72px;
+    }
+    .logo-svg {
+      width: 52px;
+      height: 52px;
+      display: block;
+    }
+    header.hero {
+      position: relative;
+      height: 60vh;
+      min-height: 400px;
+      background: url('https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    header.hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(26,90,255,0.65);
+      backdrop-filter: blur(2px);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      color: var(--white);
+      max-width: 700px;
+      margin: auto;
+    }
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 1rem;
+      letter-spacing: 2px;
+      text-shadow: 0 3px 24px #23294685;
+    }
+    .hero-content p {
+      font-size: 1.35rem;
+      margin-bottom: 1.2rem;
+      color: var(--highlight);
+      font-weight: 600;
+      text-shadow: 0 2px 8px #23294655;
+    }
+    .hero-content .cta {
+      background: var(--highlight);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1.2rem;
+      padding: 0.9rem 2.2rem;
+      border: none;
+      border-radius: 8px;
+      margin-top: 1.2rem;
+      box-shadow: 0 2px 16px rgba(26,90,255,0.18);
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .hero-content .cta:hover {
+      background: var(--accent);
+      color: var(--dark);
+    }
+    main {
+      max-width: 1100px;
+      margin: 0 auto 2rem auto;
+      padding: 2rem;
+      background: var(--white);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+    h2 {
+      font-family: 'Montserrat', sans-serif;
+      color: var(--primary);
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-size: 2.2rem;
+    }
+    .about-block {
+      background: linear-gradient(90deg, #f5f6fa 60%, #f0f6ff 100%);
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 12px rgba(35,41,70,0.08);
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .about-block img {
+      width: 140px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px #1a5aff22;
+      object-fit: cover;
+      margin-bottom: 0.7rem;
+    }
+    .about-text {
+      flex: 1;
+      min-width: 220px;
+    }
+    .owners {
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.7rem;
+      font-size: 1.09rem;
+    }
+    .international {
+      background: var(--accent);
+      color: var(--dark);
+      padding: 0.7rem 1rem;
+      border-radius: 9px;
+      font-size: 1.09rem;
+      font-weight: bold;
+      display: inline-block;
+      margin-top: 0.7rem;
+      letter-spacing: 1px;
+      box-shadow: 0 1px 10px #2de2e622;
+    }
+    .photoshowcase {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 2rem 0 2rem 0;
+      justify-content: center;
+    }
+    .photoshowcase img {
+      width: 300px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 9px;
+      box-shadow: 0 2px 20px #1a5aff20;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .photoshowcase img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 24px #1a5aff44;
+    }
+    .services-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+      margin: 2rem 0;
+      padding: 0;
+      list-style: none;
+    }
+    .services-list li {
+      background: linear-gradient(90deg, #e6f0ff 70%, #f9fbfd 100%);
+      border-left: 7px solid var(--primary);
+      padding: 1.1rem 1rem 1.1rem 1.3rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1.08rem;
+      box-shadow: 0 2px 8px #1a5aff13;
+      transition: box-shadow 0.2s, border-left-color 0.2s;
+    }
+    .services-list li:hover {
+      box-shadow: 0 7px 24px #1a5aff24;
+      border-left: 7px solid var(--accent);
+    }
+    .contact {
+      margin-top: 2.5rem;
+      background: linear-gradient(90deg, var(--accent) 60%, #e8f3ff 100%);
+      padding: 1.4rem 1.4rem 1.4rem 2.2rem;
+      border-radius: 12px;
+      border: 2px solid var(--primary);
+      box-shadow: 0 2px 14px #1a5aff25;
+      color: var(--dark);
+      font-size: 1.13rem;
+      max-width: 550px;
+    }
+    .contact strong {
+      color: var(--primary);
+    }
+    .contact a, .contact .phone {
+      color: var(--primary);
+      font-weight: bold;
+      text-decoration: none;
+      word-break: break-all;
+    }
+    .contact .phone {
+      margin-left: 0.5rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.04rem;
+    }
+    .contact-details {
+      margin: 0.7rem 0;
+    }
+    .cta-contact {
+      margin-top: 1.2rem;
+      display: inline-block;
+      background: var(--primary);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.17rem;
+      font-weight: 700;
+      padding: 0.6rem 2rem;
+      border-radius: 7px;
+      box-shadow: 0 2px 12px #1a5aff22;
+      text-align: center;
+      transition: background 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .cta-contact:hover {
+      background: var(--accent);
+      color: var(--dark);
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: var(--primary);
+      color: var(--white);
+      margin-top: 2rem;
+      font-size: 1.02rem;
+      letter-spacing: 1px;
+      border-top-right-radius: 18px;
+      border-top-left-radius: 18px;
+      box-shadow: 0 -2px 12px #1a5aff13;
+    }
+    @media (max-width: 800px) {
+      main { padding: 1rem; }
+      .about-block { flex-direction: column; gap: 1.2rem; }
+      .photoshowcase img { width: 100%; height: 170px; }
+      .logo-container { top: 16px; left: 16px; width: 56px; height: 56px; }
+      .logo-svg { width: 40px; height: 40px; }
+    }
+    @media (max-width: 500px) {
+      header.hero { min-height: 250px; height: 32vh; }
+      .hero-content h1 { font-size: 2.1rem; }
+      main { padding: 0.6rem; }
+      .contact { padding: 1rem; }
+      .photoshowcase img { height: 100px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="logo-container">
+      <!-- NexusForge Logo SVG -->
+      <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="32" cy="32" r="30" fill="#1a5aff" stroke="#2de2e6" stroke-width="4"/>
+        <path d="M32 16L44 32L32 48L20 32L32 16Z" fill="#ffd803" stroke="#232946" stroke-width="2"/>
+        <circle cx="32" cy="32" r="7" fill="#2de2e6" stroke="#232946" stroke-width="2"/>
+        <text x="32" y="37" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="12" fill="#232946" font-weight="bold">NF</text>
+      </svg>
+    </div>
+    <div class="hero-content">
+      <h1>NexusForge</h1>
+      <p>Global Web Solutions for Visionary Businesses</p>
+      <div class="tagline">We shape powerful digital experiences for clients around the world.</div>
+      <button class="cta" onclick="window.location.href='mailto:ruab6068@gmail.com?subject=NexusForge International Inquiry'">Start Your International Project</button>
+    </div>
+  </header>
+  <main>
+    <section class="about-block">
+      <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=350&q=80" alt="Team NexusForge">
+      <div class="about-text">
+        <h2>Why Choose NexusForge?</h2>
+        <div class="owners"><strong>Founders:</strong> Ruhan Senekal &amp; Ryno Schelbush</div>
+        <p>
+          At NexusForge, we blend creativity and technical expertise to deliver websites that look stunning, work perfectly, and grow your business. Our team is trusted by companies worldwide for their professionalism, reliability, and attention to every detail.
+        </p>
+        <span class="international">Serving clients internationally</span>
+        <p>
+          From Johannesburg to New York, from Cape Town to Sydney—our solutions are global. No matter where you are, NexusForge brings your digital vision to life.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Our Portfolio</h2>
+      <div class="photoshowcase">
+        <img src="https://images.pexels.com/photos/4065625/pexels-photo-4065625.jpeg?auto=compress&w=600&q=80" alt="Modern business website example">
+        <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=600&q=80" alt="Creative web design sample">
+        <img src="https://images.pexels.com/photos/1181676/pexels-photo-1181676.jpeg?auto=compress&w=600&q=80" alt="Professional website layout">
+      </div>
+      <p>
+        <em>Cutting-edge designs, seamless user experience, and proven results for international brands and startups alike.</em>
+      </p>
+    </section>
+
+    <section>
+      <h2>What We Offer</h2>
+      <ul class="services-list">
+        <li>Custom Business Websites</li>
+        <li>Internationalization &amp; Multilingual Sites</li>
+        <li>Mobile-Responsive Design</li>
+        <li>SEO &amp; Global Online Visibility</li>
+        <li>E-Commerce &amp; Payment Integration</li>
+        <li>Branding &amp; Visual Identity</li>
+        <li>Website Maintenance &amp; Upgrades</li>
+        <li>Landing Pages &amp; Campaigns</li>
+        <li>Fast, Secure Hosting</li>
+      </ul>
+      <p>
+        <strong>
+          Every project is crafted by professionals, using the latest technologies and best practices to help you succeed anywhere in the world.
+        </strong>
+      </p>
+    </section>
+
+    <section class="contact">
+      <h2>Contact Us</h2>
+      <div class="contact-details">
+        <div>
+          <strong>Email:</strong>
+          <a href="mailto:ruab6068@gmail.com">ruab6068@gmail.com</a>
+        </div>
+        <div>
+          <strong>WhatsApp / Phone:</strong>
+          <span class="phone">+27 062 884 5064</span>
+        </div>
+      </div>
+      <p>
+        Ready to launch your next international project with NexusForge? Reach out for a free expert consultation!
+      </p>
+      <a class="cta-contact" href="mailto:ruab6068@gmail.com?subject=NexusForge International Inquiry">Let's Connect</a>
+    </section>
+  </main>
+  <footer>
+    &copy; 2025 NexusForge. World-class websites for global businesses.<br>
+    Crafted with pride by professionals. All rights reserved.
+  </footer>
+</body>
+</html>
